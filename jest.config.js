@@ -1,12 +1,18 @@
-import { createDefaultPreset } from "ts-jest";
-
-const tsJestTransformCfg = createDefaultPreset().transform;
-
 /** @type {import("jest").Config} **/
-module.exports = {
+export default {
   testEnvironment: "node",
+  preset: "ts-jest/presets/default-esm",
+  extensionsToTreatAsEsm: [".ts"],
+  moduleNameMapper: {
+    "^(\\.{1,2}/.*)\\.js$": "$1",
+  },
   transform: {
-    ...tsJestTransformCfg,
+    "^.+\\.ts$": [
+      "ts-jest",
+      {
+        useESM: true,
+      },
+    ],
   },
   testMatch: ["**/test/**/*.test.ts", "**/__tests__/**/*.ts"],
   moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],
