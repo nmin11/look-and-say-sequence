@@ -1,4 +1,4 @@
-import { solution1, solution2, solution3 } from "../src/lookAndSay.js";
+import { solution1, solution2, solution3 } from "../src/solutions.js";
 import { TEST_CASES, getTestCasesByCategory } from "./helper.js";
 
 /**
